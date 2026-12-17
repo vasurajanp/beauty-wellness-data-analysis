@@ -83,53 +83,76 @@ This task provides a structured plan for identifying public data sources, collec
 import pandas as pd
 import numpy as np
 
-# Beauty and Wellness Sample Dataset
+# Week 3: Beauty and Wellness Data Cleaning
+
+# 1. Create Sample Dataset
 data = {
-    "Customer": ["Vasu", "Ravi", "Priya", "Vasu", "Kavi", "Ravi"],
-    "Service": ["Facial", "Haircut", "Massage", "Facial", "Spa", "Haircut"],
-    "Price": [1000, 500, 1500, 1000, np.nan, 500],
-    "Rating": [5, 4, 5, 5, 3, 4],
-    "City": ["Chennai", " chennai ", "Madurai", "Chennai", "Trichy", "CHENNAI"]
+    "Product": [
+        "Face Cream",
+        "Hair Oil",
+        "Soap",
+        "Face Cream",
+        "Body Lotion",
+        "Shampoo"
+    ],
+    "Category": [
+        "Skin",
+        "Hair",
+        "Body",
+        "Skin",
+        "Body",
+        "Hair"
+    ],
+    "Price": [250, 350, 100, 250, np.nan, 500],
+    "Rating": [4.5, 4.2, 3.8, 4.5, np.nan, 4.7]
 }
 
 df = pd.DataFrame(data)
 
-# Display Original Data
-print("Original Data:")
+print("ORIGINAL DATASET")
 print(df)
 
-# 1. Check Missing Values
-print("\nMissing Values:")
+# 2. Identify Missing Values
+print("\nMISSING VALUES")
 print(df.isnull().sum())
 
-# 2. Remove Duplicate Records
+# 3. Remove Duplicate Records
 df = df.drop_duplicates()
 
-# 3. Handle Missing Values
+print("\nAFTER REMOVING DUPLICATES")
+print(df)
+
+# 4. Handle Missing Values
 df["Price"] = df["Price"].fillna(df["Price"].median())
+df["Rating"] = df["Rating"].fillna(df["Rating"].median())
 
-# 4. Clean Inconsistent Text
-df["City"] = df["City"].str.strip().str.title()
+print("\nAFTER HANDLING MISSING VALUES")
+print(df)
 
-# 5. Detect Outliers
+# 5. Detect Outliers using IQR
 Q1 = df["Price"].quantile(0.25)
 Q3 = df["Price"].quantile(0.75)
+
 IQR = Q3 - Q1
 
-lower = Q1 - 1.5 * IQR
-upper = Q3 + 1.5 * IQR
+lower_limit = Q1 - 1.5 * IQR
+upper_limit = Q3 + 1.5 * IQR
 
-outliers = df[(df["Price"] < lower) | (df["Price"] > upper)]
+outliers = df[
+    (df["Price"] < lower_limit) |
+    (df["Price"] > upper_limit)
+]
 
-print("\nOutliers:")
+print("\nOUTLIERS")
 print(outliers)
 
-# 6. Final Cleaned Data
-print("\nCleaned Data:")
+# 6. Final Cleaned Dataset
+print("\nFINAL CLEANED DATASET")
 print(df)
 
 # 7. Save Cleaned Dataset
 df.to_csv("beauty_wellness_cleaned.csv", index=False)
 
-print("\nData Cleaning Completed Successfully!")
+print("\nData Cleaning and Preprocessing Completed Successfully!")
+
 
