@@ -80,3 +80,56 @@ The collected data will help explore differences in product popularity, customer
 ## 11. Conclusion
 This task provides a structured plan for identifying public data sources, collecting relevant information, evaluating data quality and planning exploratory data analysis for the Beauty and Wellness industry.
 
+import pandas as pd
+import numpy as np
+
+# Beauty and Wellness Sample Dataset
+data = {
+    "Customer": ["Vasu", "Ravi", "Priya", "Vasu", "Kavi", "Ravi"],
+    "Service": ["Facial", "Haircut", "Massage", "Facial", "Spa", "Haircut"],
+    "Price": [1000, 500, 1500, 1000, np.nan, 500],
+    "Rating": [5, 4, 5, 5, 3, 4],
+    "City": ["Chennai", " chennai ", "Madurai", "Chennai", "Trichy", "CHENNAI"]
+}
+
+df = pd.DataFrame(data)
+
+# Display Original Data
+print("Original Data:")
+print(df)
+
+# 1. Check Missing Values
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# 2. Remove Duplicate Records
+df = df.drop_duplicates()
+
+# 3. Handle Missing Values
+df["Price"] = df["Price"].fillna(df["Price"].median())
+
+# 4. Clean Inconsistent Text
+df["City"] = df["City"].str.strip().str.title()
+
+# 5. Detect Outliers
+Q1 = df["Price"].quantile(0.25)
+Q3 = df["Price"].quantile(0.75)
+IQR = Q3 - Q1
+
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+
+outliers = df[(df["Price"] < lower) | (df["Price"] > upper)]
+
+print("\nOutliers:")
+print(outliers)
+
+# 6. Final Cleaned Data
+print("\nCleaned Data:")
+print(df)
+
+# 7. Save Cleaned Dataset
+df.to_csv("beauty_wellness_cleaned.csv", index=False)
+
+print("\nData Cleaning Completed Successfully!")
+
